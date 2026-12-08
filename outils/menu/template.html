@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{NAME}}</title>
+<meta name="description" content="La carte de {{NAME}}, El Jadida : petit déjeuner, salades, sandwichs, crêpes, douceurs et boissons.">
+<meta name="theme-color" content="#50362B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@400;500&display=swap">
+<style>
+/* VOICE  calm, elegant tea-garden: a printed carte, few hues, lots of air
+   IDEA   the café's own printed menu, unfolded into one scroll
+   PICTURE the real Mia logo on the chocolate band with its wavy edge
+   COLOUR chocolate #50362B, blush #E2D5D7, rose-cream ground; night = same browns
+   TYPE   Cormorant Garamond (headings, descriptions) + Jost (names, prices)
+   LAYOUT phone: band, sticky chip row, one column; desktop: sticky sidebar + two-column items */
+:root{--brand:#50362B;--blush:#E2D5D7;--bg:#F5EFED;--ink:#2F201A;--mute:#67504A;--line:#C3ADA7;--chip:#fff;--onbrand:#F1E6E7;--act:#50362B;--onact:#F1E6E7;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1D1410;--ink:#F1E6E4;--mute:#C9B6B1;--line:#5E4A43;--chip:#2A1E19;--act:#E2D5D7;--onact:#2F201A;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1D1410;--ink:#F1E6E4;--mute:#C9B6B1;--line:#5E4A43;--chip:#2A1E19;--act:#E2D5D7;--onact:#2F201A;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,"Avenir Next",system-ui,sans-serif;overflow-x:clip}
+.serif{font-family:"Cormorant Garamond",Garamond,Georgia,serif}
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--brand);color:var(--onbrand);padding:10px 16px;border-radius:8px}
+.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* bande d'en-tête */
+.top{position:relative;z-index:11;background:var(--brand);color:var(--onbrand);text-align:center;padding:max(28px,env(safe-area-inset-top)) 16px 34px}
+.top::after,.boissons::after,.end::before{content:"";position:absolute;left:0;right:0;height:14px;background:inherit;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M0 0h44v6c-5.5 0-5.5 7-11 7S27.5 6 22 6s-5.5 7-11 7S5.5 6 0 6z'/%3E%3C/svg%3E") 0 0/44px 14px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M0 0h44v6c-5.5 0-5.5 7-11 7S27.5 6 22 6s-5.5 7-11 7S5.5 6 0 6z'/%3E%3C/svg%3E") 0 0/44px 14px repeat-x}
+.top::after{top:100%}
+h1{margin:0;font-weight:400}
+.logo{display:block;width:clamp(150px,42vw,232px);height:auto;margin:0 auto;fill:currentColor}
+.tag{display:block;margin-top:14px;font:italic 400 clamp(22px,5.4vw,28px)/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.01em}
+/* mise en page */
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,5vw,env(safe-area-inset-right)) 0 max(16px,5vw,env(safe-area-inset-left))}
+.cats{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*max(16px,5vw));padding:22px max(16px,5vw) 10px;background:var(--bg);box-shadow:0 1px 0 var(--line)}
+.cats::-webkit-scrollbar{display:none}
+.cats ul{display:contents;list-style:none}
+.cats li{flex:none}
+.grp{flex:none;margin:0;font:500 13px/1 Jost,system-ui,sans-serif;color:var(--mute)}
+.grp.b{padding-left:8px;margin-left:4px;border-left:1px solid var(--line)}
+.cats a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--chip);text-decoration:none;font-size:15px;white-space:nowrap;transition:background-color .25s,color .25s,border-color .25s}
+.cats a:hover{border-color:var(--brand)}
+.cats a[aria-current]{background:var(--act);border-color:var(--act);color:var(--onact)}
+main{padding-bottom:40px}
+.cat{padding-top:40px}
+.ch{margin-bottom:22px}
+h3{margin:0;font:500 clamp(30px,7vw,40px)/1.05 "Cormorant Garamond",Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
+h3:focus{outline:none}h3:focus-visible{outline:2px solid currentColor}
+.rule{display:block;width:84px;height:8px;margin-top:8px;fill:none;stroke:var(--brand);stroke-width:1.4}
+.note{margin:10px 0 0;text-wrap:balance;font-size:15px;color:var(--mute)}
+.items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:24px 56px}
+.items.short{row-gap:12px}
+.row{display:flex;align-items:baseline;gap:8px;margin:0}
+.nm{font-weight:500;font-size:15px;line-height:1.35;letter-spacing:.075em;text-transform:uppercase}
+.ld{flex:1 1 20px;align-self:flex-end;margin-bottom:.45em;border-bottom:2px dotted var(--line)}
+.pr{flex:none;font-weight:500;font-size:19px;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pr abbr{margin-left:3px;font-size:12px;font-weight:400;letter-spacing:.04em;text-decoration:none}
+.ds{margin:4px 0 0;max-width:44ch;font:italic 400 18.5px/1.38 "Cormorant Garamond",Georgia,serif;color:var(--mute)}
+.ice .nm{text-transform:none;letter-spacing:.01em;font-weight:400;font-size:16px}
+.ice .ds{font-size:17px;margin-top:0}
+.sub{margin-top:34px}
+h4{margin:0 0 14px;font:500 26px/1.1 "Cormorant Garamond",Georgia,serif}
+.foot{margin:30px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:14px;text-align:center;font:italic 400 19px/1.4 "Cormorant Garamond",Georgia,serif;color:var(--ink);text-wrap:balance}
+.boissons{position:relative;margin:56px calc(-1*max(16px,5vw)) 10px;padding:30px max(16px,5vw) 26px;background:var(--brand);color:var(--onbrand)}
+.boissons::after{top:100%}
+h2{margin:0;font:500 clamp(34px,8vw,46px)/1 "Cormorant Garamond",Georgia,serif}
+.boissons p{margin:6px 0 0;font:italic 400 19px/1.3 "Cormorant Garamond",Georgia,serif;opacity:.9}
+/* pied de page */
+.end{position:relative;margin-top:40px;background:var(--brand);color:var(--onbrand);padding:44px max(16px,5vw) max(36px,env(safe-area-inset-bottom));text-align:center}
+.end::before{bottom:100%;transform:scaleY(-1)}
+.end .logo{width:110px}
+.end ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin:22px 0 6px;padding:0;font-size:19px;font-weight:500;letter-spacing:.03em}
+.end ul a{display:inline-block;padding:8px 2px;text-decoration:none;border-bottom:1px solid transparent}
+.end ul a:hover{border-color:currentColor}
+.end p{margin:4px auto 0;max-width:40ch;font-size:15px;opacity:.92}
+.end .soc{margin-top:14px;font:italic 400 18px "Cormorant Garamond",Georgia,serif}
+@media (min-width:1000px){
+html{scroll-padding-top:28px}
+.wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:64px;align-items:start}
+.cats{top:0;flex-direction:column;align-items:stretch;gap:2px;overflow:visible;margin:0;padding:48px 0 24px;box-shadow:none;background:none;max-height:100vh;overflow-y:auto}
+.cats ul{display:flex;flex-direction:column;gap:2px;padding:0;margin:0 0 18px}
+.grp,.grp.b{padding:0 12px 8px;margin:0;border:0;font-size:14px}
+.cats a{display:flex;min-height:40px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:16px;white-space:normal;line-height:1.25}
+.cats a:hover{background:color-mix(in srgb,var(--brand) 10%,transparent)}
+.cat{padding-top:52px}
+.boissons{margin:72px 0 6px;border-radius:18px 18px 0 0;padding:34px 36px 26px}
+}
+@media (prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+.top h1{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.tag{animation:rise .9s .15s cubic-bezier(.2,.7,.2,1) both}
+@supports (animation-timeline:view()){
+.it,.ch,.foot{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+}
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media print{.cats,.skip{display:none}.wrap{display:block}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<a class="skip" href="#carte">Aller à la carte</a>
+<header class="top">
+<h1><svg class="logo" viewBox="{{VIEWBOX}}" role="img" aria-label="{{NAME}}"><path d="{{LOGO_D}}"/></svg><span class="tag">{{TAGLINE}}</span></h1>
+</header>
+<div class="wrap">
+<nav class="cats" aria-label="Catégories de la carte">
+<p class="grp">La cuisine</p>{{NAV_CUISINE}}
+<p class="grp b">Boissons</p>{{NAV_BOISSONS}}
+</nav>
+<main id="carte" tabindex="-1">
+<h2 class="sr">La cuisine</h2>
+{{CUISINE}}
+<div class="boissons"><h2>Boissons</h2></div>
+{{BOISSONS}}
+</main>
+</div>
+<footer class="end">
+<svg class="logo" viewBox="{{VIEWBOX}}" role="img" aria-label="{{NAME}}"><path d="{{LOGO_D}}"/></svg>
+<ul aria-label="Téléphone">{{PHONES}}</ul>
+<p>{{ADDRESS}}</p>
+<p class="soc">Facebook &amp; Instagram : {{NAME}}</p>
+</footer>
+<script>
+{
+const nav=document.querySelector('.cats');
+const links=[...nav.querySelectorAll('a')];
+const secs=links.map(a=>document.getElementById(a.hash.slice(1))).filter(Boolean);
+const motion=matchMedia('(prefers-reduced-motion: no-preference)');
+let cur='',lock=0,ticking=false;
+const setActive=id=>{
+  if(id===cur)return;cur=id;
+  for(const a of links){a.hash==='#'+id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')}
+  const a=links.find(l=>l.hash==='#'+id);
+  if(a&&nav.scrollWidth>nav.clientWidth+4&&getComputedStyle(nav).flexDirection==='row'){
+    nav.scrollTo({left:a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2,behavior:motion.matches?'smooth':'auto'});
+  }
+};
+const spy=()=>{
+  ticking=false;if(Date.now()<lock)return;
+  const y=innerHeight*.32;let id=secs[0].id;
+  for(const s of secs){if(s.getBoundingClientRect().top<=y)id=s.id}
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)id=secs[secs.length-1].id;
+  setActive(id);
+};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(spy)}},{passive:true});
+addEventListener('resize',spy);
+for(const a of links){
+  a.addEventListener('click',ev=>{
+    const id=a.hash.slice(1),t=document.getElementById(id);if(!t)return;
+    ev.preventDefault();lock=Date.now()+900;setActive(id);
+    t.scrollIntoView({behavior:motion.matches?'smooth':'auto',block:'start'});
+    const h=document.getElementById(id+'-h');if(h)h.focus({preventScroll:true});
+    try{history.replaceState(null,'','#'+id)}catch(e){}
+  });
+}
+spy();
+}
+</script>
+</body>
+</html>

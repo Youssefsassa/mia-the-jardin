@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace gérant · Avis</title>
+<meta name="theme-color" content="#50362B">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Jost:wght@400;500&display=swap">
+<style>
+/* VOICE  practical back-office for a café owner: calm, clear, nothing technical
+   IDEA   the manager's notebook: who to call today, then the settings of the comment card
+   PICTURE the "à traiter" list and rating bars on the dashboard; live phone preview in settings
+   COLOUR neutral warm white, ink, owner's brand colour as the only accent
+   TYPE   Cormorant Garamond for page titles, Jost for everything else
+   LAYOUT top bar + tabs; dashboard figures then list; settings form left, sticky preview right */
+:root{--brand:#50362B;--on-brand:#fff;--bg:#FAF7F6;--panel:#fff;--ink:#22170F;--mute:#6A5A53;--line:#E4DAD6;--soft:#F3EDEA;--ok:#2E7D4F;--warn:#B3261E;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Jost,"Avenir Next",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1{font-size:clamp(30px,5vw,40px)}
+h2{font-size:26px}
+h3{font-size:17px;margin:0 0 4px;font-weight:500}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+/* barre du haut */
+.bar{background:var(--brand);color:var(--on-brand)}
+.bar .wrap{display:flex;align-items:center;gap:10px;min-height:64px}
+.bar .logo-svg{width:52px;height:auto;fill:currentColor;display:block}
+.bar .logo-img{height:40px;width:auto;max-width:120px;object-fit:contain;display:block}
+.bar .t{font-weight:500;margin-right:auto}
+.bar .t small{display:block;font-weight:400;opacity:.8;font-size:13px}
+.bar button{flex:none;background:transparent;border:1px solid color-mix(in srgb,currentColor 40%,transparent);color:inherit;border-radius:10px;min-height:40px;padding:0 12px;cursor:pointer;font-size:15px}
+.bar .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:600px){#sheetLink{display:none!important}.bar .logo-svg{width:42px}}
+.demo{background:#FFF3C4;color:#4A3B00;font-size:14px}
+.demo .wrap{padding-block:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.demo button{border:1px solid #C9B34D;background:transparent;border-radius:8px;padding:4px 10px;cursor:pointer;font-size:14px}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{flex:none;border:0;background:none;padding:0 14px;min-height:50px;cursor:pointer;color:var(--mute);border-bottom:2px solid transparent;font-weight:500}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--brand)}
+.tabp{padding-block:28px 120px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--brand);background:var(--brand);color:var(--on-brand);cursor:pointer;font-weight:500;text-decoration:none;white-space:nowrap}
+.btn.sec{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.55;cursor:default}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.muted{color:var(--mute)}
+.small{font-size:14px}
+/* connexion */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--brand)}
+.login form{width:min(400px,100%);background:var(--panel);border-radius:20px;padding:32px 26px;text-align:center}
+.login .logo{color:var(--brand);display:flex;justify-content:center;margin-bottom:12px}
+.login .logo-svg{width:110px;fill:currentColor}
+.login .logo-img{max-width:160px;max-height:90px}
+.login input{width:100%;margin:18px 0 12px;font-size:24px;letter-spacing:.3em;text-align:center;border:1px solid var(--line);border-radius:12px;padding:12px}
+.login .btn{width:100%}
+.err{color:var(--warn);font-weight:500;font-size:15px;margin:10px 0 0}
+/* tableau de bord */
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;background:var(--panel)}
+.seg button{border:0;background:none;border-radius:9px;min-height:38px;padding:0 14px;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--on-brand)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{padding:16px 18px}
+.kpi b{display:block;font:500 clamp(30px,5vw,40px)/1.05 "Cormorant Garamond",Georgia,serif}
+.kpi span{color:var(--mute);font-size:14px}
+.kpi.alert b{color:var(--warn)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:12px}
+.rowbar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin-top:8px;font-size:15px}
+.rowbar .tr{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rowbar .fl{height:100%;background:var(--brand);border-radius:6px;transition:width .5s}
+.rowbar .fl.neg{background:#C2410C}
+.rowbar .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.listhead{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:30px 0 12px}
+.listhead select{min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--panel)}
+.resp{display:grid;gap:10px}
+.card{padding:16px 18px;display:grid;gap:10px}
+.card.todo{border-left:4px solid var(--warn)}
+.card .top{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.stars{color:var(--brand);letter-spacing:2px;font-size:18px}
+.card .when{color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--soft)}
+.tag.ex{background:#FFF3C4}
+.card blockquote{margin:0;padding-left:12px;border-left:2px solid var(--line);font-style:italic}
+.contact{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.manage{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:8px;align-items:center}
+.manage select,.manage input{min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--panel);width:100%}
+.saved{font-size:13px;color:var(--ok)}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+/* réglages */
+.setgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(min-width:1000px){.setgrid{grid-template-columns:minmax(0,1fr) 380px;align-items:start}.pv{position:sticky;top:66px}.pv summary{display:none}}
+.blk{margin-bottom:16px}
+.blk>p{margin:0 0 14px}
+.f{display:grid;gap:6px;margin-top:14px}
+.f label,.lbl{font-weight:500;font-size:15px}
+.f .h{font-size:13px;color:var(--mute)}
+.f input[type=text],.f input[type=url],.f input[type=email],.f input[type=password],.f input[type=tel],.f textarea,.f select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);font-size:16px}
+.f textarea{min-height:64px;resize:vertical}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 16px}
+.colorrow{display:flex;gap:8px;align-items:center}
+.colorrow input[type=color]{width:52px;height:44px;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--panel);flex:none}
+.sw{display:flex;gap:10px;align-items:flex-start;margin-top:12px;cursor:pointer}
+.sw input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--brand);flex:none}
+.radios{display:flex;gap:8px;flex-wrap:wrap}
+.radios label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:0 14px;min-height:44px;cursor:pointer;background:var(--panel)}
+.radios input{accent-color:var(--brand)}
+.reasons{display:grid;gap:8px;margin-top:8px}
+.reasons div{display:flex;gap:8px}
+.reasons input{flex:1;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px}
+.reasons button{flex:none;width:42px;border:1px solid var(--line);background:var(--panel);border-radius:10px;cursor:pointer;font-size:18px}
+.logobox{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.logoprev{width:110px;height:76px;border-radius:12px;display:grid;place-items:center;padding:8px}
+.logoprev .logo-svg{width:80px;fill:currentColor}.logoprev .logo-img{max-width:100%;max-height:60px}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:12px}
+.warnmsg{color:var(--warn);font-size:14px;font-weight:500}
+details.grp{border-top:1px solid var(--line);padding-top:4px;margin-top:14px}
+details.grp summary{cursor:pointer;font-weight:500;padding:10px 0;list-style-position:outside}
+.pv{padding:14px}
+.pv summary{cursor:pointer;font-weight:500;padding:4px 0 10px}
+.pvtabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.pvtabs button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:0 12px;min-height:34px;cursor:pointer;font-size:14px}
+.pvtabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.phone{border:10px solid #1C1C1E;border-radius:34px;overflow:hidden;height:640px;max-height:72vh;background:#fff;max-width:360px;margin:0 auto}
+.phone iframe{width:100%;height:100%;border:0;display:block}
+.savebar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);color:#fff;transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+.savebar.on{transform:none;visibility:visible}
+.savebar .wrap{display:flex;gap:10px;align-items:center;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.savebar span{margin-right:auto}
+.savebar .btn.sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.savebar .btn{background:#fff;color:var(--ink);border-color:#fff}
+/* QR */
+.qrgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(min-width:1000px){.qrgrid{grid-template-columns:360px minmax(0,1fr);align-items:start}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.qcard{background:var(--card-bg,#F5EFED);color:var(--card-ink,#22170F);border-radius:16px;padding:18px 14px 16px;text-align:center;display:grid;justify-items:center;gap:8px;border:1px solid var(--line)}
+.qcard .logo-svg{width:64px;fill:var(--brand)}.qcard .logo-img{max-width:110px;max-height:52px}
+.qcard h3{font:500 22px/1.1 "Cormorant Garamond",Georgia,serif;margin:2px 0 0}
+.qcard svg.qr{width:100%;max-width:150px;height:auto;border-radius:6px}
+.qcard p{margin:0;font-size:12.5px;line-height:1.35;opacity:.85}
+.qcard .tb{font-weight:500;font-size:14px;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);padding-top:6px;width:80%}
+.linkrow{display:flex;gap:8px;margin-top:8px}
+.linkrow input{flex:1;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;z-index:40;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:600px){.manage{grid-template-columns:minmax(0,1fr)}.rowbar{grid-template-columns:6.5em minmax(0,1fr) 2.5em}}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff}
+  body>*:not(#app),#app>*:not(main),main>section:not(#tab-qr),#tab-qr .qrside,.savebar,.toast{display:none!important}
+  .tabp{padding:0}
+  #tab-qr .head{display:none}
+  .qrgrid{display:block}
+  .cards{grid-template-columns:repeat(2,1fr);gap:6mm}
+  .qcard{break-inside:avoid;height:134mm;align-content:center;gap:4mm;border:1px dashed #bbb;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .qcard svg.qr{max-width:62mm}
+  .qcard h3{font-size:26pt}.qcard p{font-size:11pt}.qcard .tb{font-size:13pt}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script src="config.js"></script>
+<script src="core.js"></script>
+<script src="qr.js"></script>
+</head>
+<body>
+<div class="login" id="login">
+  <form id="loginForm">
+    <div class="logo" id="loginLogo"></div>
+    <h1>Espace gérant</h1>
+    <p class="muted small">Avis clients, réglages et QR codes.</p>
+    <label for="pin" class="muted small" style="display:block;margin-top:14px">Code PIN</label>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" required>
+    <button class="btn" type="submit" id="loginBtn">Entrer</button>
+    <p class="err" id="loginErr" role="alert" hidden></p>
+    <p class="muted small" id="demoHint" hidden style="margin-top:16px">Mode démo : le code est <b>1234</b>. Les avis restent dans ce navigateur.</p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <div class="demo" id="demoBar" hidden><div class="wrap"><span><b>Mode démo.</b> Rien n’est envoyé : les avis et réglages restent dans ce navigateur. Les avis marqués « Exemple » sont fictifs.</span><button type="button" id="clearDemo">Effacer les exemples</button></div></div>
+  <header class="bar"><div class="wrap">
+    <span id="barLogo"></span>
+    <span class="t"><span id="barName"></span><small>Espace gérant</small></span>
+    <a class="btn sm sec" id="sheetLink" href="#" target="_blank" rel="noopener" hidden>Ouvrir le Google Sheet</a>
+    <button type="button" id="refresh">Actualiser</button>
+    <button type="button" id="logout">Quitter</button>
+  </div></header>
+  <nav class="tabs" aria-label="Sections"><div class="wrap" role="tablist">
+    <button role="tab" id="t-dash" aria-controls="tab-dash" aria-selected="true">Avis</button>
+    <button role="tab" id="t-set" aria-controls="tab-set" aria-selected="false">Réglages</button>
+    <button role="tab" id="t-qr" aria-controls="tab-qr" aria-selected="false">QR codes &amp; cartes</button>
+  </div></nav>
+  <main class="wrap">
+    <!-- AVIS -->
+    <section class="tabp" id="tab-dash" role="tabpanel" aria-labelledby="t-dash">
+      <div class="head">
+        <div><h1>Avis clients</h1><p class="muted small" style="margin:6px 0 0" id="dashSub"></p></div>
+        <div class="seg" role="group" aria-label="Période">
+          <button type="button" data-p="7" aria-pressed="true">7 jours</button>
+          <button type="button" data-p="30" aria-pressed="false">30 jours</button>
+          <button type="button" data-p="0" aria-pressed="false">Tout</button>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="panel kpi alert"><b id="kTodo">0</b><span>à traiter</span></div>
+        <div class="panel kpi"><b id="kCount">0</b><span>avis reçus</span></div>
+        <div class="panel kpi"><b id="kAvg">–</b><span>note moyenne sur 5</span></div>
+        <div class="panel kpi"><b id="kPos">–</b><span>clients satisfaits</span></div>
+      </div>
+      <div class="grid2">
+        <div class="panel"><h3>Répartition des notes</h3><div id="dist"></div></div>
+        <div class="panel"><h3>Ce qui revient dans les avis négatifs</h3><div id="reasonsBars"></div></div>
+      </div>
+      <div class="listhead">
+        <h2>Détail des avis</h2>
+        <label class="small muted">Afficher
+          <select id="filter">
+            <option value="todo">À traiter</option>
+            <option value="neg">Négatifs</option>
+            <option value="contact">Rappel demandé</option>
+            <option value="all">Tous</option>
+          </select>
+        </label>
+      </div>
+      <div class="resp" id="resp"></div>
+    </section>
+
+    <!-- RÉGLAGES -->
+    <section class="tabp" id="tab-set" role="tabpanel" aria-labelledby="t-set" hidden>
+      <div class="head"><div><h1>Réglages</h1><p class="muted small" style="margin:6px 0 0">Chaque changement s’affiche dans l’aperçu. Rien n’est publié avant « Enregistrer ».</p></div></div>
+      <div class="setgrid">
+        <form id="setForm" novalidate>
+          <div class="panel blk">
+            <h2>Établissement</h2>
+            <div class="f"><label for="s-name">Nom</label><input type="text" id="s-name" data-k="name" maxlength="80"></div>
+            <div class="f"><span class="lbl">Logo</span>
+              <div class="logobox"><div class="logoprev" id="logoPrev"></div>
+                <div style="display:grid;gap:8px"><label class="btn sm sec" for="logoFile" style="cursor:pointer">Choisir une image</label>
+                <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="sr" style="position:absolute;opacity:0;width:1px;height:1px">
+                <button type="button" class="btn sm sec" id="logoReset">Logo d’origine</button></div></div>
+              <span class="h">PNG, JPG ou WebP. L’image est réduite automatiquement.</span></div>
+            <div class="cols">
+              <div class="f"><label for="s-primary">Couleur principale</label><div class="colorrow"><input type="color" id="s-primaryPick" aria-label="Choisir la couleur principale"><input type="text" id="s-primary" data-k="primary" maxlength="7"></div></div>
+              <div class="f"><label for="s-background">Couleur de fond</label><div class="colorrow"><input type="color" id="s-backgroundPick" aria-label="Choisir la couleur de fond"><input type="text" id="s-background" data-k="background" maxlength="7"></div></div>
+            </div>
+            <p class="warnmsg" id="contrastWarn" hidden>Ces deux couleurs sont trop proches : les boutons seront difficiles à lire.</p>
+          </div>
+
+          <div class="panel blk">
+            <h2>Avis Google</h2>
+            <div class="f"><label for="s-googleUrl">Lien vers votre page d’avis Google</label>
+              <div class="colorrow"><input type="url" id="s-googleUrl" data-k="googleUrl" placeholder="https://g.page/r/…/review"><a class="btn sm sec" id="testGoogle" href="#" target="_blank" rel="noopener">Tester</a></div>
+              <span class="h">Google Business Profile → « Demander des avis » → copiez le lien.</span></div>
+            <p class="warnmsg" id="googleWarn" hidden>Lien manquant : le bouton Google ne s’affichera pas.</p>
+            <div class="note">Le lien Google est proposé à <b>tous</b> les clients : en grand aux clients satisfaits, en discret aux autres. Les règles de Google interdisent de le cacher aux clients mécontents, donc ce point n’est pas modifiable.</div>
+          </div>
+
+          <div class="panel blk">
+            <h2>Questionnaire</h2>
+            <div class="f"><span class="lbl">Style de notation</span>
+              <div class="radios"><label><input type="radio" name="style" value="stars"> Étoiles</label><label><input type="radio" name="style" value="faces"> Visages</label></div></div>
+            <div class="f"><label for="s-threshold">Avis considéré comme négatif</label>
+              <select id="s-threshold"><option value="1">1 seulement</option><option value="2">1 à 2</option><option value="3">1 à 3</option><option value="4">1 à 4</option></select>
+              <span class="h">Ces notes ouvrent les questions « ce qui n’a pas été » et déclenchent une alerte.</span></div>
+            <div class="f"><span class="lbl">Libellés des notes</span><div class="cols" id="labels"></div></div>
+            <label class="sw"><input type="checkbox" data-k="askCommentPositive"><span>Proposer un commentaire aux clients satisfaits</span></label>
+            <label class="sw"><input type="checkbox" data-k="contactCall"><span>Proposer un rappel par téléphone</span></label>
+            <label class="sw"><input type="checkbox" data-k="contactWhatsapp"><span>Proposer un contact par WhatsApp</span></label>
+            <div class="f"><span class="lbl">Raisons proposées aux clients mécontents</span><div class="reasons" id="reasonsEd"></div>
+              <div><button type="button" class="btn sm sec" id="addReason" style="margin-top:8px">+ Ajouter une raison</button></div></div>
+          </div>
+
+          <div class="panel blk">
+            <h2>Textes</h2>
+            <p class="muted small">Écrivez dans la langue de votre choix (français, arabe, anglais…).</p>
+            <div id="textsEd"></div>
+          </div>
+
+          <div class="panel blk">
+            <h2>Alertes</h2>
+            <p class="muted small">Envoyées à chaque avis négatif, en moins d’une minute.</p>
+            <div class="f"><label for="s-alertEmails">E-mails à prévenir</label><input type="text" id="s-alertEmails" data-k="alertEmails" placeholder="gerant@exemple.com, proprietaire@exemple.com"><span class="h">Séparez plusieurs adresses par une virgule.</span></div>
+            <label class="sw"><input type="checkbox" data-k="alertOnContact"><span>Alerter aussi quand un client satisfait demande à être contacté</span></label>
+            <label class="sw"><input type="checkbox" data-k="weeklySummary"><span>Résumé de la semaine chaque lundi à 9h</span></label>
+            <details class="grp"><summary>Alertes sur Telegram (gratuit, notification instantanée)</summary>
+              <ol class="small muted" style="padding-left:20px;margin:4px 0 0">
+                <li>Dans Telegram, ouvrez <b>@BotFather</b>, envoyez <b>/newbot</b> et copiez le jeton donné.</li>
+                <li>Ouvrez votre nouveau bot et appuyez sur <b>Démarrer</b>.</li>
+                <li>Ouvrez <b>@userinfobot</b> pour connaître votre identifiant (chat ID).</li>
+              </ol>
+              <div class="cols">
+                <div class="f"><label for="tgToken">Jeton du bot</label><input type="password" id="tgToken" autocomplete="off" placeholder="123456:ABC…"><span class="h" id="tgState"></span></div>
+                <div class="f"><label for="tgChat">Chat ID</label><input type="text" id="tgChat" inputmode="numeric" autocomplete="off"></div>
+              </div>
+              <label class="sw"><input type="checkbox" id="tgClear"><span>Désactiver Telegram</span></label>
+            </details>
+            <p style="margin:16px 0 0"><button type="button" class="btn sm sec" id="testAlert">Envoyer une alerte de test</button> <span class="small muted">Enregistrez d’abord vos changements.</span></p>
+          </div>
+
+          <div class="panel blk">
+            <h2>Sécurité</h2>
+            <div class="cols">
+              <div class="f"><label for="newPin">Nouveau code PIN</label><input type="password" id="newPin" inputmode="numeric" maxlength="8" autocomplete="new-password"></div>
+              <div class="f"><label for="newPin2">Confirmer</label><input type="password" id="newPin2" inputmode="numeric" maxlength="8" autocomplete="new-password"></div>
+            </div>
+            <p style="margin:12px 0 0"><button type="button" class="btn sm sec" id="changePin">Changer le code PIN</button> <span class="small muted">4 à 8 chiffres.</span></p>
+          </div>
+        </form>
+
+        <details class="panel pv" id="pv">
+          <summary>Aperçu en direct</summary>
+          <div class="pvtabs" role="group" aria-label="Écran de l’aperçu">
+            <button type="button" data-s="rate" aria-pressed="true">Note</button>
+            <button type="button" data-s="pos" aria-pressed="false">Satisfait</button>
+            <button type="button" data-s="neg" aria-pressed="false">Mécontent</button>
+            <button type="button" data-s="done" aria-pressed="false">Merci</button>
+          </div>
+          <div class="phone"><iframe id="pvFrame" title="Aperçu du formulaire client" src="index.html?preview=1"></iframe></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- QR -->
+    <section class="tabp" id="tab-qr" role="tabpanel" aria-labelledby="t-qr" hidden>
+      <div class="head"><div><h1>QR codes &amp; cartes</h1><p class="muted small" style="margin:6px 0 0">Une carte par table : l’alerte indique alors le numéro de table.</p></div>
+        <button type="button" class="btn" id="printCards">Imprimer les cartes</button></div>
+      <div class="qrgrid">
+        <div class="panel qrside">
+          <div class="f"><label for="q-url">Adresse du formulaire</label><input type="url" id="q-url"><span class="h">Normalement https://youssefsassa.github.io/mia-the-jardin/avis/</span></div>
+          <div class="f"><label for="q-mode">Cartes</label><select id="q-mode"><option value="tables">Une carte par table</option><option value="one">Une seule carte (sans numéro)</option></select></div>
+          <div class="cols" id="q-tables">
+            <div class="f"><label for="q-from">De la table</label><input type="tel" id="q-from" inputmode="numeric" maxlength="3"></div>
+            <div class="f"><label for="q-to">À la table</label><input type="tel" id="q-to" inputmode="numeric" maxlength="3"></div>
+          </div>
+          <div class="f"><label for="q-src">Où sera posée la carte ?</label><select id="q-src"><option value="addition">Dans la pochette d’addition</option><option value="table">Sur la table</option><option value="comptoir">Au comptoir</option><option value="menu">Lien du menu</option></select><span class="h">Permet de savoir quel emplacement fonctionne le mieux.</span></div>
+          <div class="f"><label for="q-title">Titre de la carte</label><input type="text" id="q-title" maxlength="40"></div>
+          <div class="f"><label for="q-sub">Texte de la carte</label><textarea id="q-sub" maxlength="120"></textarea></div>
+          <div class="f"><span class="lbl">Lien du premier QR</span><div class="linkrow"><input type="text" id="q-first" readonly><button type="button" class="btn sm sec" id="copyLink">Copier</button></div></div>
+        </div>
+        <div><div class="cards" id="cards"></div><p class="small muted" id="cardsNote"></p></div>
+      </div>
+    </section>
+  </main>
+  <div class="savebar" id="savebar" role="region" aria-label="Modifications"><div class="wrap"><span id="saveMsg">Modifications non enregistrées</span><button type="button" class="btn sec" id="cancelSet">Annuler</button><button type="button" class="btn" id="saveSet">Enregistrer</button></div></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const A = window.Avis;
+const $ = id => document.getElementById(id);
+const h = (t, a = {}, ...kids) => {
+  const e = document.createElement(t);
+  for (const [k, v] of Object.entries(a)) {
+    if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (v === true) e.setAttribute(k, ''); else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c);
+  return e;
+};
+const fmt = new Intl.DateTimeFormat('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const STATUS = ['Nouveau', 'Contacté', 'Résolu', 'OK'];
+const SRC = { table: 'sur la table', addition: 'addition', comptoir: 'comptoir', menu: 'menu', autre: '' };
+let PIN = '', DATA = null, saved = null, draft = null, tgDirty = false, period = 7;
+
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2600); }
+function brand(s) { A.applyTheme({ primary: s.primary, background: '#FAF7F6' }); document.documentElement.style.setProperty('--bg', '#FAF7F6'); document.documentElement.style.setProperty('--ink', '#22170F'); }
+
+/* ---------- connexion ---------- */
+const boot = A.cachedSettings();
+brand(boot); $('loginLogo').append(A.logoNode(boot));
+$('demoHint').hidden = !A.DEMO;
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault(); $('loginErr').hidden = true; $('loginBtn').disabled = true;
+  try { await load($('pin').value.trim()); }
+  catch (err) { $('loginErr').textContent = err.message || 'Connexion impossible.'; $('loginErr').hidden = false; }
+  $('loginBtn').disabled = false;
+});
+async function load(pin) {
+  const r = await A.call('admin', { pin, op: 'load' });
+  PIN = pin; try { sessionStorage.setItem('avisPin', pin); } catch (e) {}
+  DATA = r; saved = A.merge(r.settings); draft = A.clone(saved);
+  $('login').hidden = true; $('app').hidden = false; $('demoBar').hidden = !A.DEMO;
+  $('sheetLink').hidden = !r.sheetUrl; if (r.sheetUrl) $('sheetLink').href = r.sheetUrl;
+  header(); renderDash(); fillForm(); renderQR();
+}
+$('logout').addEventListener('click', () => { try { sessionStorage.removeItem('avisPin'); } catch (e) {} location.reload(); });
+$('refresh').addEventListener('click', async () => { try { const r = await A.call('admin', { pin: PIN, op: 'load' }); DATA.responses = r.responses; renderDash(); toast('Avis mis à jour'); } catch (e) { toast(e.message); } });
+function header() { brand(saved); $('barLogo').replaceChildren(A.logoNode(saved)); $('barName').textContent = saved.name; }
+
+/* ---------- onglets ---------- */
+const TABS = ['dash', 'set', 'qr'];
+function tab(id) {
+  TABS.forEach(t => { $('t-' + t).setAttribute('aria-selected', String(t === id)); $('tab-' + t).hidden = t !== id; });
+  if (id === 'set') pvSend();
+  if (id === 'qr') renderQR();
+}
+TABS.forEach((t, i) => {
+  $('t-' + t).addEventListener('click', () => tab(t));
+  $('t-' + t).addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = TABS[(i + d + 3) % 3]; tab(n); $('t-' + n).focus(); } });
+});
+
+/* ---------- tableau de bord ---------- */
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  period = +b.dataset.p; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderDash();
+}));
+$('filter').addEventListener('change', renderList);
+function inPeriod(r) { return !period || Date.now() - new Date(r.date).getTime() <= period * 864e5; }
+function renderDash() {
+  const S = saved, all = DATA.responses || [], rows = all.filter(inPeriod);
+  const todo = all.filter(r => r.status === 'Nouveau');
+  $('kTodo').textContent = todo.length;
+  $('kCount').textContent = rows.length;
+  $('kAvg').textContent = rows.length ? (rows.reduce((a, r) => a + r.rating, 0) / rows.length).toFixed(1).replace('.', ',') : '–';
+  $('kPos').textContent = rows.length ? Math.round(100 * rows.filter(r => r.rating > S.threshold).length / rows.length) + ' %' : '–';
+  $('dashSub').textContent = period ? 'Sur les ' + period + ' derniers jours. « À traiter » compte tous les avis en attente.' : 'Depuis le début.';
+  const dist = $('dist'); dist.replaceChildren();
+  const max = Math.max(1, ...[1, 2, 3, 4, 5].map(n => rows.filter(r => r.rating === n).length));
+  for (let n = 5; n >= 1; n--) {
+    const c = rows.filter(r => r.rating === n).length;
+    dist.append(h('div', { class: 'rowbar' }, h('span', { text: n + ' · ' + S.labels[n - 1] }), h('div', { class: 'tr' }, h('div', { class: 'fl' + (n <= S.threshold ? ' neg' : ''), style: 'width:' + (100 * c / max) + '%' })), h('span', { class: 'v', text: String(c) })));
+  }
+  const cnt = {}; rows.filter(r => r.rating <= S.threshold).forEach(r => r.reasons.forEach(x => cnt[x] = (cnt[x] || 0) + 1));
+  const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 6), rb = $('reasonsBars'); rb.replaceChildren();
+  if (!top.length) rb.append(h('p', { class: 'muted small', text: 'Aucun avis négatif sur la période.' }));
+  top.forEach(([k, v]) => rb.append(h('div', { class: 'rowbar' }, h('span', { text: k }), h('div', { class: 'tr' }, h('div', { class: 'fl neg', style: 'width:' + (100 * v / top[0][1]) + '%' })), h('span', { class: 'v', text: String(v) }))));
+  if (!renderDash.once) { renderDash.once = true; if (!todo.length) $('filter').value = 'all'; }
+  renderList();
+}
+function renderList() {
+  const S = saved, f = $('filter').value, box = $('resp'); box.replaceChildren();
+  const rows = (DATA.responses || []).filter(r => f === 'todo' ? r.status === 'Nouveau' : f === 'neg' ? r.rating <= S.threshold : f === 'contact' ? !!r.phone : inPeriod(r));
+  if (!rows.length) { box.append(h('div', { class: 'panel empty', text: f === 'todo' ? 'Rien à traiter. Bravo !' : 'Aucun avis pour ce filtre.' })); return; }
+  rows.slice(0, 200).forEach(r => box.append(cardFor(r)));
+}
+function cardFor(r) {
+  const S = saved, todo = r.status === 'Nouveau';
+  const savedMsg = h('span', { class: 'saved', 'aria-live': 'polite' });
+  const status = h('select', { 'aria-label': 'Statut' }, STATUS.map(s => h('option', { value: s, text: s, selected: s === r.status })));
+  const note = h('input', { type: 'text', placeholder: 'Note interne (ex. : appelé, café offert)', 'aria-label': 'Note interne', maxlength: '500', value: r.note || '' });
+  const push = async () => {
+    try { await A.call('admin', { pin: PIN, op: 'setStatus', id: r.id, status: status.value, note: note.value }); r.status = status.value; r.note = note.value; savedMsg.textContent = 'Enregistré'; setTimeout(() => savedMsg.textContent = '', 1800); renderCounts(); card.classList.toggle('todo', r.status === 'Nouveau'); }
+    catch (e) { toast(e.message); }
+  };
+  status.addEventListener('change', push); note.addEventListener('change', push);
+  const card = h('article', { class: 'panel card' + (todo ? ' todo' : '') },
+    h('div', { class: 'top' },
+      h('span', { class: 'stars', 'aria-label': r.rating + ' sur 5', text: '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating) }),
+      h('b', { text: S.labels[r.rating - 1] || '' }),
+      h('span', { class: 'when', text: fmt.format(new Date(r.date)) + (r.table ? ' · Table ' + r.table : '') + (SRC[r.source] ? ' · ' + SRC[r.source] : '') }),
+      r.sample ? h('span', { class: 'tag ex', text: 'Exemple' }) : null),
+    r.reasons.length ? h('div', { class: 'contact' }, r.reasons.map(x => h('span', { class: 'tag', text: x }))) : null,
+    r.comment ? h('blockquote', { text: r.comment, dir: 'auto' }) : null,
+    r.phone ? h('div', { class: 'contact' },
+      h('span', { text: (r.name ? r.name + ' · ' : '') + r.phone + (r.contact === 'whatsapp' ? ' · préfère WhatsApp' : r.contact === 'call' ? ' · préfère un appel' : '') }),
+      h('a', { class: 'btn sm', href: 'tel:' + A.cleanPhone(r.phone), text: 'Appeler' }),
+      h('a', { class: 'btn sm sec', href: A.waLink(r.phone), target: '_blank', rel: 'noopener', text: 'WhatsApp' })) :
+      (r.rating <= S.threshold ? h('span', { class: 'small muted', text: 'Client anonyme : pas de numéro laissé.' }) : null),
+    h('div', { class: 'manage' }, status, note), savedMsg);
+  return card;
+}
+function renderCounts() { $('kTodo').textContent = (DATA.responses || []).filter(r => r.status === 'Nouveau').length; }
+$('clearDemo').addEventListener('click', async () => { await A.call('admin', { pin: PIN, op: 'clearDemo' }); DATA.responses = []; renderDash(); toast('Exemples effacés'); });
+
+/* ---------- réglages ---------- */
+const TEXTS = [
+  ['Écran 1 : la note', 'rate', [['question', 'Question principale'], ['questionHint', 'Sous-titre']]],
+  ['Écran client satisfait', 'pos', [['posTitle', 'Titre'], ['googleHint', 'Invitation à laisser un avis Google'], ['googleButton', 'Texte du bouton Google'], ['posComment', 'Question du commentaire']]],
+  ['Écran client mécontent', 'neg', [['negTitle', 'Titre'], ['negText', 'Texte'], ['reasonsLabel', 'Titre des raisons'], ['negComment', 'Question du commentaire'], ['contactQuestion', 'Question de rappel'], ['consent', 'Texte de consentement']]],
+  ['Écran de remerciement', 'done', [['thanksTitle', 'Titre'], ['thanksText', 'Texte'], ['thanksContact', 'Texte si le client veut être rappelé'], ['googleSmall', 'Lien Google discret (montré à tous)']]]
+];
+TEXTS.forEach(([title, screen, fields], gi) => {
+  const d = h('details', { class: 'grp', open: gi === 0, 'data-grp': screen }, h('summary', { text: title }));
+  fields.forEach(([k, label]) => {
+    const id = 'tx-' + k, long = ['googleHint', 'negTitle', 'consent', 'thanksText'].includes(k);
+    const inp = h(long ? 'textarea' : 'input', { id, maxlength: '300', dir: 'auto', 'data-t': k, 'data-screen': screen, ...(long ? {} : { type: 'text' }) });
+    d.append(h('div', { class: 'f' }, h('label', { for: id, text: label }), inp));
+  });
+  d.addEventListener('toggle', () => { if (d.open) pvScreen(screen); });
+  $('textsEd').append(d);
+});
+for (let i = 0; i < 5; i++) $('labels').append(h('div', { class: 'f' }, h('label', { for: 'lb' + i, class: 'small', text: 'Note ' + (i + 1) }), h('input', { type: 'text', id: 'lb' + i, maxlength: '30', 'data-l': String(i) })));
+
+function fillForm() {
+  const s = draft;
+  document.querySelectorAll('#setForm [data-k]').forEach(el => { const k = el.dataset.k; if (el.type === 'checkbox') el.checked = !!s[k]; else el.value = s[k] ?? ''; });
+  document.querySelectorAll('#setForm [data-t]').forEach(el => el.value = s.texts[el.dataset.t]);
+  document.querySelectorAll('#setForm [data-l]').forEach(el => el.value = s.labels[+el.dataset.l]);
+  document.querySelectorAll('input[name=style]').forEach(r => r.checked = r.value === s.style);
+  $('s-threshold').value = String(s.threshold);
+  $('s-primaryPick').value = s.primary; $('s-backgroundPick').value = s.background;
+  reasonsEd(); logoPrev(); checks();
+  const tg = DATA.telegram || {};
+  $('tgToken').value = ''; $('tgChat').value = tg.chatId || ''; $('tgClear').checked = false; tgDirty = false;
+  $('tgState').textContent = tg.configured ? 'Un jeton est déjà enregistré. Laissez vide pour le garder.' : 'Aucun jeton enregistré.';
+}
+function reasonsEd() {
+  const box = $('reasonsEd'); box.replaceChildren();
+  draft.reasons.forEach((r, i) => {
+    const inp = h('input', { type: 'text', value: r, maxlength: '40', 'aria-label': 'Raison ' + (i + 1), dir: 'auto' });
+    inp.addEventListener('input', () => { draft.reasons[i] = inp.value; changed('neg'); });
+    box.append(h('div', {}, inp, h('button', { type: 'button', 'aria-label': 'Supprimer « ' + r + ' »', text: '×', onclick: () => { draft.reasons.splice(i, 1); reasonsEd(); changed('neg'); } })));
+  });
+  $('addReason').disabled = draft.reasons.length >= 12;
+}
+$('addReason').addEventListener('click', () => { draft.reasons.push(''); reasonsEd(); changed('neg'); const ins = $('reasonsEd').querySelectorAll('input'); ins[ins.length - 1].focus(); });
+function logoPrev() { const p = $('logoPrev'); p.style.background = draft.primary; p.style.color = A.onColor(draft.primary); p.replaceChildren(A.logoNode(draft)); }
+function checks() {
+  const okHex = v => /^#[0-9a-f]{6}$/i.test(v);
+  $('contrastWarn').hidden = !(okHex(draft.primary) && okHex(draft.background)) || A.contrast(draft.primary, draft.background) >= 2.2;
+  $('googleWarn').hidden = /^https:\/\/\S+$/.test(draft.googleUrl);
+  $('testGoogle').href = /^https:\/\/\S+$/.test(draft.googleUrl) ? draft.googleUrl : '#';
+}
+const form = $('setForm');
+form.addEventListener('input', e => {
+  const el = e.target;
+  if (el.dataset.k) {
+    const k = el.dataset.k; draft[k] = el.type === 'checkbox' ? el.checked : el.value;
+    if ((k === 'primary' || k === 'background') && /^#[0-9a-f]{6}$/i.test(el.value)) $('s-' + k + 'Pick').value = el.value;
+    changed({ contactCall: 'neg', contactWhatsapp: 'neg', askCommentPositive: 'pos', googleUrl: 'pos' }[k]);
+  } else if (el.dataset.t) { draft.texts[el.dataset.t] = el.value; changed(el.dataset.screen); }
+  else if (el.dataset.l) { draft.labels[+el.dataset.l] = el.value; changed('rate'); }
+  else if (el.name === 'style') { draft.style = el.value; changed('rate'); }
+  else if (el.id === 's-threshold') { draft.threshold = +el.value; changed(); }
+  else if (el.id === 's-primaryPick' || el.id === 's-backgroundPick') { const k = el.id.slice(2, -4); draft[k] = el.value.toUpperCase(); $('s-' + k).value = draft[k]; changed(); }
+  else if (['tgToken', 'tgChat', 'tgClear'].includes(el.id)) { tgDirty = true; changed(); }
+});
+form.addEventListener('focusin', e => { const s = e.target.dataset.screen; if (s) pvScreen(s); });
+$('s-threshold').addEventListener('change', () => { draft.threshold = +$('s-threshold').value; changed(); });
+function changed(screen) {
+  checks(); logoPrev();
+  const dirty = tgDirty || JSON.stringify(draft) !== JSON.stringify(saved);
+  $('savebar').classList.toggle('on', dirty);
+  pvSend(screen);
+}
+$('logoFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { draft.logo = await shrink(f); changed('rate'); toast('Logo prêt. N’oubliez pas d’enregistrer.'); }
+  catch (err) { toast('Image illisible. Essayez un PNG ou un JPG.'); }
+});
+$('logoReset').addEventListener('click', () => { draft.logo = ''; changed('rate'); });
+function shrink(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      let w = img.naturalWidth || 400, hh = img.naturalHeight || 200, scale = Math.min(1, 420 / w, 220 / hh);
+      for (let i = 0; i < 6; i++) {
+        const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * scale)); c.height = Math.max(1, Math.round(hh * scale));
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        let d = c.toDataURL('image/webp', .86); if (!d.startsWith('data:image/webp')) d = c.toDataURL('image/png');
+        if (d.length < 44000) return res(d);
+        scale *= .75;
+      }
+      rej(new Error('trop lourd'));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('illisible')); };
+    img.src = url;
+  });
+}
+$('cancelSet').addEventListener('click', () => { draft = A.clone(saved); fillForm(); changed(); });
+$('saveSet').addEventListener('click', async () => {
+  if (!/^#[0-9a-f]{6}$/i.test(draft.primary) || !/^#[0-9a-f]{6}$/i.test(draft.background)) { toast('Couleur invalide : utilisez le format #50362B.'); return; }
+  if (draft.googleUrl && !/^https:\/\/\S+$/.test(draft.googleUrl)) { toast('Le lien Google doit commencer par https://'); $('s-googleUrl').focus(); return; }
+  draft.reasons = draft.reasons.map(r => r.trim()).filter(Boolean);
+  const body = { pin: PIN, op: 'saveSettings', settings: draft };
+  if (tgDirty) body.telegram = { token: $('tgToken').value.trim(), chatId: $('tgChat').value.trim(), clear: $('tgClear').checked };
+  $('saveSet').disabled = true; $('saveMsg').textContent = 'Enregistrement…';
+  try {
+    const r = await A.call('admin', body);
+    saved = A.merge(r.settings); draft = A.clone(saved);
+    if (tgDirty) { const r2 = await A.call('admin', { pin: PIN, op: 'load' }); DATA.telegram = r2.telegram; }
+    A.store.set('avis.settings', saved);
+    fillForm(); header(); changed(); renderDash(); toast('Réglages enregistrés. Le formulaire est à jour.');
+  } catch (e) { toast(e.message); }
+  $('saveSet').disabled = false; $('saveMsg').textContent = 'Modifications non enregistrées';
+});
+$('testAlert').addEventListener('click', async () => {
+  try { const r = await A.call('admin', { pin: PIN, op: 'testAlert' }); toast(r.sent && r.sent.length ? 'Alerte envoyée : ' + r.sent.join(', ') : 'Aucune alerte envoyée : ajoutez un e-mail ou Telegram, puis enregistrez.'); }
+  catch (e) { toast(e.message); }
+});
+$('changePin').addEventListener('click', async () => {
+  const a = $('newPin').value, b = $('newPin2').value;
+  if (!/^\d{4,8}$/.test(a)) { toast('Le code PIN doit contenir 4 à 8 chiffres.'); return; }
+  if (a !== b) { toast('Les deux codes ne sont pas identiques.'); return; }
+  try { await A.call('admin', { pin: PIN, op: 'changePin', newPin: a }); PIN = a; try { sessionStorage.setItem('avisPin', a); } catch (e) {} $('newPin').value = $('newPin2').value = ''; toast('Code PIN changé.'); }
+  catch (e) { toast(e.message); }
+});
+
+/* ---------- aperçu ---------- */
+let pvCur = 'rate';
+const frame = $('pvFrame');
+function pvSend(screen) {
+  if (screen) pvSetTab(screen);
+  try { frame.contentWindow.postMessage({ type: 'avis-preview', settings: draft, screen: pvCur }, location.origin === 'null' ? '*' : location.origin); } catch (e) {}
+}
+function pvScreen(s) { pvSetTab(s); pvSend(); }
+function pvSetTab(s) { pvCur = s; document.querySelectorAll('.pvtabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === s))); }
+document.querySelectorAll('.pvtabs button').forEach(b => b.addEventListener('click', () => { pvScreen(b.dataset.s); const g = document.querySelector('details[data-grp="' + b.dataset.s + '"]'); if (g) g.open = true; }));
+addEventListener('message', e => { if (e.source === frame.contentWindow && e.data && e.data.type === 'avis-preview-ready' && draft) pvSend(); });
+frame.addEventListener('load', () => { if (draft) pvSend(); });
+const wide = matchMedia('(min-width:1000px)');
+const pvOpen = () => { if (wide.matches) $('pv').open = true; };
+pvOpen(); wide.addEventListener('change', pvOpen);
+
+/* ---------- QR ---------- */
+const QDEF = { url: '', mode: 'tables', from: '1', to: '12', src: 'addition', title: 'Votre avis compte', sub: 'Scannez avec l’appareil photo de votre téléphone. 30 secondes, promis.' };
+const Q = Object.assign({}, QDEF, A.store.get('avis.qr', {}));
+if (!Q.url) Q.url = new URL('./', location.href).href.split('?')[0];
+const qMap = { 'q-url': 'url', 'q-mode': 'mode', 'q-from': 'from', 'q-to': 'to', 'q-src': 'src', 'q-title': 'title', 'q-sub': 'sub' };
+Object.entries(qMap).forEach(([id, k]) => { $(id).value = Q[k]; $(id).addEventListener('input', () => { Q[k] = $(id).value; A.store.set('avis.qr', Q); renderQR(); }); });
+function qrSvg(text, color) {
+  const q = qrcode(0, 'M'); q.addData(text); q.make();
+  const n = q.getModuleCount(); let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + c + ' ' + r + 'h1v1h-1z';
+  const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '-3 -3 ' + (n + 6) + ' ' + (n + 6)); svg.setAttribute('class', 'qr'); svg.setAttribute('shape-rendering', 'crispEdges');
+  svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'QR code vers ' + text);
+  const bg = document.createElementNS(ns, 'rect'); bg.setAttribute('x', -3); bg.setAttribute('y', -3); bg.setAttribute('width', n + 6); bg.setAttribute('height', n + 6); bg.setAttribute('fill', '#fff');
+  const p = document.createElementNS(ns, 'path'); p.setAttribute('d', d); p.setAttribute('fill', color);
+  svg.append(bg, p); return svg;
+}
+function qrUrl(t) {
+  let u; try { u = new URL(Q.url); } catch (e) { return ''; }
+  if (t) u.searchParams.set('t', t); u.searchParams.set('s', Q.src); return u.href;
+}
+function renderQR() {
+  if (!saved) return;
+  $('q-tables').hidden = Q.mode !== 'tables';
+  const box = $('cards'); box.replaceChildren();
+  const ink = A.contrast(saved.primary, '#FFFFFF') >= 4.5 ? saved.primary : '#1E1512';
+  box.style.setProperty('--card-bg', saved.background);
+  box.style.setProperty('--card-ink', A.contrast(saved.background, '#22170F') >= 4.5 ? '#22170F' : '#FFFFFF');
+  let list = [''];
+  if (Q.mode === 'tables') {
+    const a = Math.max(1, parseInt(Q.from, 10) || 1), b = Math.min(a + 99, Math.max(a, parseInt(Q.to, 10) || a));
+    list = []; for (let i = a; i <= b; i++) list.push(String(i));
+  }
+  const first = qrUrl(list[0]);
+  $('q-first').value = first;
+  if (!first) { box.append(h('p', { class: 'warnmsg', text: 'Adresse du formulaire invalide : elle doit commencer par https://' })); return; }
+  list.forEach(t => box.append(h('div', { class: 'qcard' }, A.logoNode(saved), h('h3', { text: Q.title, dir: 'auto' }), qrSvg(qrUrl(t), ink), h('p', { text: Q.sub, dir: 'auto' }), t ? h('span', { class: 'tb', text: 'Table ' + t }) : null)));
+  $('cardsNote').textContent = list.length + ' carte' + (list.length > 1 ? 's' : '') + ' · 4 par page A4 à l’impression.' + (/^https:/.test(Q.url) ? '' : ' Attention : utilisez l’adresse https finale avant d’imprimer.');
+}
+$('copyLink').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('q-first').value); toast('Lien copié'); } catch (e) { $('q-first').select(); toast('Sélectionné : copiez avec Ctrl+C'); } });
+$('printCards').addEventListener('click', () => { try { window.print(); } catch (e) {} setTimeout(() => {}, 0); });
+
+/* ---------- reprise de session ---------- */
+let remembered = ''; try { remembered = sessionStorage.getItem('avisPin') || ''; } catch (e) {}
+if (remembered) load(remembered).catch(() => { try { sessionStorage.removeItem('avisPin'); } catch (e) {} });
+else $('pin').focus();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Votre avis</title>
+<meta name="theme-color" content="#50362B">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Jost:wght@400;500&display=swap">
+<style>
+/* VOICE  warm, brief, personal: a host asking at the door how it went
+   IDEA   a small printed comment card from the café, one question at a time
+   PICTURE the brand band with logo, then five large stars or faces
+   COLOUR set by the owner (primary + ground); text colour derived for contrast
+   TYPE   Cormorant Garamond for questions, Jost for controls
+   LAYOUT one centred card, max 520px, one step visible at a time */
+:root{--brand:#50362B;--on-brand:#fff;--bg:#F5EFED;--ink:#241813;--mute:rgba(36,24,19,.72);--line:rgba(36,24,19,.2);--card:#fff;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,"Avenir Next",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.top{position:relative;background:var(--brand);color:var(--on-brand);text-align:center;padding:max(22px,env(safe-area-inset-top)) 16px 30px}
+.top::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;background:inherit;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M0 0h44v6c-5.5 0-5.5 7-11 7S27.5 6 22 6s-5.5 7-11 7S5.5 6 0 6z'/%3E%3C/svg%3E") 0 0/38px 12px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M0 0h44v6c-5.5 0-5.5 7-11 7S27.5 6 22 6s-5.5 7-11 7S5.5 6 0 6z'/%3E%3C/svg%3E") 0 0/38px 12px repeat-x}
+.logo{display:flex;justify-content:center;min-height:70px}
+.logo-svg{width:118px;height:auto;fill:currentColor}
+.logo-img{max-width:160px;max-height:90px;object-fit:contain}
+.bname{margin:6px 0 0;font:italic 400 18px/1.2 "Cormorant Garamond",Georgia,serif;opacity:.92}
+main{max-width:520px;margin:0 auto;padding:40px 20px max(32px,env(safe-area-inset-bottom))}
+.step{animation:in .45s cubic-bezier(.2,.7,.2,1) both}
+.step[hidden]{display:none}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+h2:focus{outline:none}
+h1,h2{margin:0;font:500 clamp(28px,7.5vw,34px)/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
+.lead{margin:10px 0 0;color:var(--mute);font-size:16px;text-wrap:pretty}
+.rate{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:30px 0 8px}
+.rate button{appearance:none;border:0;background:none;padding:6px 0;border-radius:14px;color:var(--brand);cursor:pointer;display:grid;justify-items:center;gap:6px;font:inherit;min-height:64px;-webkit-tap-highlight-color:transparent}
+.rate svg{width:min(52px,100%);height:auto;transition:transform .18s}
+.rate .st{fill:transparent;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;transition:fill .15s}
+.rate button.on .st{fill:currentColor}
+.rate button:active svg{transform:scale(.9)}
+.rate .fc circle.face{fill:transparent;stroke:currentColor;stroke-width:1.6;transition:fill .15s}
+.rate .fc .eye{fill:currentColor}
+.rate .fc .mouth{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.rate .fc.on circle.face{fill:color-mix(in srgb,currentColor 16%,transparent)}
+.rate .fc.on svg{transform:scale(1.1)}
+.rate .n{font-size:13px;color:var(--mute)}
+.rlabel{min-height:24px;text-align:center;font-weight:500;color:var(--ink)}
+.field{margin-top:22px}
+.field>label,.legend{display:block;font-weight:500;margin-bottom:8px}
+textarea,input[type=text],input[type=tel]{width:100%;font:16px/1.4 inherit;font-family:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+textarea{min-height:92px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:transparent}
+fieldset{border:0;margin:22px 0 0;padding:0}
+legend{padding:0;font-weight:500;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);transition:background .15s,color .15s,border-color .15s}
+.chip input:checked+span{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.chip input:focus-visible+span{outline:2px solid var(--brand);outline-offset:2px}
+.check{display:flex;gap:12px;align-items:flex-start;margin-top:14px;font-size:15px;color:var(--mute);line-height:1.4}
+.check input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--brand)}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:14px}
+@media(min-width:440px){.two{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+.two label{display:block;font-size:14px;margin-bottom:6px;color:var(--mute)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:24px;padding:0 20px;border:0;border-radius:14px;background:var(--brand);color:var(--on-brand);font:500 17px/1.2 inherit;font-family:inherit;text-decoration:none;cursor:pointer;transition:transform .12s,filter .15s;text-align:center}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,.link:focus-visible,.rate button:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin-top:12px}
+.btn[disabled]{opacity:.6;cursor:wait}
+.g{width:20px;height:20px;flex:none;background:#fff;border-radius:50%;padding:2px}
+.hint{margin:8px 0 0;font-size:14px;color:var(--mute);text-align:center}
+.link{background:none;border:0;padding:10px 0;color:var(--mute);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;display:inline-block}
+.err{margin:8px 0 0;font-size:14px;color:#B3261E;font-weight:500}
+.done{text-align:center;padding-top:10px}
+.tick{width:64px;height:64px;margin:0 auto 18px;color:var(--brand)}
+.tick path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .6s .2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.small{margin-top:26px;font-size:15px;color:var(--mute)}
+.small a{color:var(--ink)}
+.meta{margin-top:34px;text-align:center;font-size:13px;color:var(--mute)}
+.pv{position:fixed;top:8px;right:8px;z-index:5;background:#1E1512;color:#fff;font-size:12px;padding:4px 10px;border-radius:999px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (prefers-reduced-motion:reduce){.step,.tick path{animation:none}.tick path{stroke-dashoffset:0}*{transition:none!important}}
+</style>
+<script src="config.js"></script>
+<script src="core.js"></script>
+</head>
+<body>
+<header class="top"><div class="logo" id="logo"></div><p class="bname" id="bname" dir="auto"></p></header>
+<main>
+  <section class="step" id="s-rate" aria-labelledby="q">
+    <h1 id="q" dir="auto"></h1>
+    <p class="lead" id="qHint" dir="auto"></p>
+    <div class="rate" id="rate" role="group" aria-labelledby="q"></div>
+    <p class="rlabel" id="rlabel" aria-live="polite"></p>
+  </section>
+
+  <section class="step" id="s-pos" hidden aria-labelledby="posTitle">
+    <h2 id="posTitle" tabindex="-1" dir="auto"></h2>
+    <p class="lead" id="googleHint" dir="auto"></p>
+    <a class="btn" id="googleBtn" href="#" target="_blank" rel="noopener"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.3-4.8 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7H2.1a11 11 0 0 0 0 10l3.7-2.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7l3.7 2.9C6.7 7.3 9.1 5.4 12 5.4z"/></svg><span id="googleBtnTxt"></span></a>
+    <div class="field" id="posCommentWrap">
+      <label for="posComment" id="posCommentLbl" dir="auto"></label>
+      <textarea id="posComment" maxlength="1000" dir="auto"></textarea>
+    </div>
+    <button class="btn ghost" id="posSend" type="button">Envoyer</button>
+    <p style="text-align:center"><button class="link back" type="button">Modifier ma note</button></p>
+  </section>
+
+  <form class="step" id="s-neg" hidden aria-labelledby="negTitle" novalidate>
+    <h2 id="negTitle" tabindex="-1" dir="auto"></h2>
+    <p class="lead" id="negText" dir="auto"></p>
+    <fieldset id="reasonsSet"><legend id="reasonsLbl" dir="auto"></legend><div class="chips" id="reasons"></div></fieldset>
+    <div class="field"><label for="negComment" id="negCommentLbl" dir="auto"></label><textarea id="negComment" maxlength="1000" dir="auto"></textarea></div>
+    <fieldset id="contactSet"><legend id="contactQ" dir="auto"></legend><div class="chips" id="contactOpts"></div></fieldset>
+    <div id="contactFields" hidden>
+      <div class="two">
+        <div><label for="cName">Prénom</label><input type="text" id="cName" autocomplete="given-name" maxlength="60"></div>
+        <div><label for="cPhone">Téléphone</label><input type="tel" id="cPhone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="06 12 34 56 78"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="cConsent"><span id="consentTxt" dir="auto"></span></label>
+      <p class="err" id="cErr" role="alert" hidden></p>
+    </div>
+    <div class="hp" aria-hidden="true"><label>Site web<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+    <button class="btn" id="negSend" type="submit">Envoyer</button>
+    <p style="text-align:center"><button class="link back" type="button">Modifier ma note</button></p>
+  </form>
+
+  <section class="step done" id="s-done" hidden aria-labelledby="thanksTitle">
+    <svg class="tick" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 33l8 8 16-17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2 id="thanksTitle" tabindex="-1" dir="auto"></h2>
+    <p class="lead" id="thanksText" dir="auto"></p>
+    <p class="small" id="googleSmallWrap"><a id="googleSmall" href="#" target="_blank" rel="noopener" dir="auto"></a></p>
+  </section>
+  <p class="meta" id="meta"></p>
+</main>
+<script>
+{
+const A = window.Avis;
+const $ = id => document.getElementById(id);
+const qs = new URLSearchParams(location.search);
+const PREVIEW = qs.get('preview') === '1';
+const table = (qs.get('t') || '').replace(/[^\w-]/g, '').slice(0, 10);
+const source = (qs.get('s') || '').replace(/[^\w-]/g, '').slice(0, 20);
+let S = A.cachedSettings();
+const st = { id: A.uid(), rating: 0, rated: false, finished: false, contact: 'none', started: Date.now() };
+
+const STAR = 'M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z';
+const MOUTH = ['M8.2 17.2q3.8-3.6 7.6 0', 'M8.4 16.6q3.6-2 7.2 0', 'M8.4 15.8h7.2', 'M8.4 15.2q3.6 2.2 7.2 0', 'M7.8 14.4q4.2 4.4 8.4 0'];
+
+function setText(id, t) { const el = $(id); if (el) el.textContent = t || ''; }
+function googleOk() { return /^https:\/\/\S+$/.test(S.googleUrl || ''); }
+
+function render() {
+  A.applyTheme(S);
+  const logo = $('logo'); logo.replaceChildren(A.logoNode(S));
+  setText('bname', S.logo ? S.name : '');
+  $('bname').hidden = !S.logo;
+  const T = S.texts;
+  ['question','questionHint','posTitle','googleHint','negTitle','negText','thanksTitle'].forEach(k => setText(k === 'question' ? 'q' : k === 'questionHint' ? 'qHint' : k, T[k]));
+  setText('googleBtnTxt', T.googleButton); setText('posCommentLbl', T.posComment); setText('reasonsLbl', T.reasonsLabel);
+  setText('negCommentLbl', T.negComment); setText('contactQ', T.contactQuestion); setText('consentTxt', T.consent); setText('googleSmall', T.googleSmall);
+  document.title = 'Votre avis · ' + S.name;
+  // note
+  const rate = $('rate'); rate.replaceChildren();
+  for (let i = 1; i <= 5; i++) {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.v = i;
+    b.setAttribute('aria-label', i + ' sur 5 : ' + S.labels[i - 1]);
+    if (S.style === 'faces') {
+      b.className = 'fc';
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle class="face" cx="12" cy="12" r="10.2"/><circle class="eye" cx="8.8" cy="9.8" r="1.15"/><circle class="eye" cx="15.2" cy="9.8" r="1.15"/><path class="mouth" d="' + MOUTH[i - 1] + '"/></svg><span class="n"></span>';
+      b.querySelector('.n').textContent = S.labels[i - 1];
+    } else {
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="st" d="' + STAR + '"/></svg>';
+    }
+    b.addEventListener('click', () => choose(i));
+    b.addEventListener('pointerenter', () => paint(i));
+    b.addEventListener('focus', () => paint(i));
+    rate.appendChild(b);
+  }
+  rate.addEventListener('pointerleave', () => paint(st.rating));
+  paint(st.rating);
+  // raisons
+  const rs = $('reasons'), keep = new Set(checkedReasons()); rs.replaceChildren();
+  S.reasons.forEach((r, i) => {
+    const l = document.createElement('label'); l.className = 'chip';
+    const inp = document.createElement('input'); inp.type = 'checkbox'; inp.value = r; inp.id = 'r' + i; inp.checked = keep.has(r);
+    const sp = document.createElement('span'); sp.textContent = r; sp.dir = 'auto';
+    l.append(inp, sp); rs.appendChild(l);
+  });
+  $('reasonsSet').hidden = !S.reasons.length;
+  // contact
+  const opts = [];
+  if (S.contactCall) opts.push(['call', 'Oui, par téléphone']);
+  if (S.contactWhatsapp) opts.push(['whatsapp', 'Oui, sur WhatsApp']);
+  const co = $('contactOpts'); co.replaceChildren();
+  if (opts.length) opts.push(['none', 'Non merci']);
+  opts.forEach(([v, t]) => {
+    const l = document.createElement('label'); l.className = 'chip';
+    const inp = document.createElement('input'); inp.type = 'radio'; inp.name = 'contact'; inp.value = v; inp.checked = st.contact === v;
+    inp.addEventListener('change', () => { st.contact = v; $('contactFields').hidden = v === 'none'; });
+    const sp = document.createElement('span'); sp.textContent = t; l.append(inp, sp); co.appendChild(l);
+  });
+  $('contactSet').hidden = !opts.length;
+  if (!opts.length) { st.contact = 'none'; $('contactFields').hidden = true; }
+  $('posCommentWrap').hidden = !S.askCommentPositive;
+  $('posSend').hidden = !S.askCommentPositive;
+  const g = googleOk();
+  $('googleBtn').hidden = !g; $('googleHint').hidden = !g; $('googleSmallWrap').hidden = !g;
+  if (g) { $('googleBtn').href = S.googleUrl; $('googleSmall').href = S.googleUrl; }
+  $('meta').textContent = table ? 'Table ' + table : '';
+}
+function paint(v) {
+  [...$('rate').children].forEach(b => {
+    const n = +b.dataset.v;
+    b.classList.toggle('on', S.style === 'faces' ? n === v : n <= v);
+    b.setAttribute('aria-pressed', String(n === st.rating));
+  });
+  setText('rlabel', v ? S.labels[v - 1] : '');
+}
+function checkedReasons() { return [...document.querySelectorAll('#reasons input:checked')].map(i => i.value); }
+function show(id) {
+  ['s-rate', 's-pos', 's-neg', 's-done'].forEach(s => $(s).hidden = s !== id);
+  const h = $(id).querySelector('h1,h2'); if (h && id !== 's-rate') h.focus({ preventScroll: true });
+  scrollTo({ top: 0, behavior: 'auto' });
+}
+function choose(v) {
+  st.rating = v; paint(v);
+  if (!PREVIEW && !$('website').value) {
+    A.call('rate', { id: st.id, rating: v, table, source }).catch(() => A.beacon('rate', { id: st.id, rating: v, table, source }));
+    st.rated = true;
+  }
+  setTimeout(() => show(v <= S.threshold ? 's-neg' : 's-pos'), 220);
+}
+function payload() {
+  const neg = st.rating <= S.threshold;
+  const p = { id: st.id, rating: st.rating, table, source, reasons: neg ? checkedReasons() : [], comment: (neg ? $('negComment') : $('posComment')).value.trim().slice(0, 1000), contact: 'none' };
+  if (neg && st.contact !== 'none' && $('cConsent').checked && A.validPhone($('cPhone').value)) {
+    p.contact = st.contact; p.consent = true; p.name = $('cName').value.trim().slice(0, 60); p.phone = $('cPhone').value.trim().slice(0, 20);
+  }
+  return p;
+}
+function finish(viaBeacon) {
+  if (st.finished || PREVIEW || $('website').value) { st.finished = true; return Promise.resolve(); }
+  st.finished = true;
+  const p = payload();
+  if (viaBeacon) { A.beacon('finish', p); return Promise.resolve(); }
+  return A.call('finish', p).catch(() => { A.beacon('finish', p); });
+}
+function thanks() {
+  const contact = st.rating <= S.threshold && payload().contact !== 'none';
+  setText('thanksText', contact ? S.texts.thanksContact : S.texts.thanksText);
+  show('s-done');
+}
+
+$('googleBtn').addEventListener('click', () => { finish(true); setTimeout(thanks, 400); });
+$('posSend').addEventListener('click', async e => { e.currentTarget.disabled = true; await finish(false); thanks(); });
+$('cConsent').addEventListener('change', () => { if ($('cConsent').checked) $('cErr').hidden = true; });
+$('cPhone').addEventListener('input', () => { if (A.validPhone($('cPhone').value)) $('cErr').hidden = true; });
+$('s-neg').addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = $('cErr'); err.hidden = true;
+  if (st.contact !== 'none') {
+    let msg = '';
+    if (!A.validPhone($('cPhone').value)) msg = 'Merci d’indiquer un numéro de téléphone valide.';
+    else if (!$('cConsent').checked) msg = 'Merci de cocher la case pour que nous puissions vous contacter.';
+    if (msg) { err.textContent = msg; err.hidden = false; (msg.startsWith('Merci d’indiquer') ? $('cPhone') : $('cConsent')).focus(); return; }
+  }
+  $('negSend').disabled = true; $('negSend').textContent = 'Envoi…';
+  await finish(false); thanks();
+});
+document.querySelectorAll('.back').forEach(b => b.addEventListener('click', () => { show('s-rate'); const btn = $('rate').children[st.rating - 1]; if (btn) btn.focus(); }));
+const leave = () => { if (st.rated && !st.finished) finish(true); };
+addEventListener('pagehide', leave);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') leave(); });
+
+if (PREVIEW) {
+  const b = document.createElement('div'); b.className = 'pv'; b.textContent = 'Aperçu'; document.body.appendChild(b);
+  addEventListener('message', e => {
+    if (e.source !== parent || (location.origin !== 'null' && e.origin !== location.origin) || !e.data || e.data.type !== 'avis-preview') return;
+    if (e.data.settings) { S = A.merge(e.data.settings); render(); }
+    if (e.data.screen) {
+      if (e.data.screen === 'rate') { st.rating = 0; paint(0); }
+      else if (!st.rating || (e.data.screen === 'neg') !== (st.rating <= S.threshold)) { st.rating = e.data.screen === 'neg' ? Math.min(2, S.threshold) : 5; paint(st.rating); }
+      if (e.data.screen === 'done') thanks(); else show('s-' + e.data.screen);
+    }
+  });
+  try { parent.postMessage({ type: 'avis-preview-ready' }, location.origin === 'null' ? '*' : location.origin); } catch (e) {}
+}
+render();
+if (!PREVIEW) A.loadSettings().then(s => { S = s; render(); });
+}
+</script>
+</body>
+</html>
